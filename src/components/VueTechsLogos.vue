@@ -102,6 +102,12 @@ figure.tech-container {
   justify-content: center;
   flex-direction: column;
   transition: .3s all;
+  > figcaption {
+    max-inline-size: 86%;
+    overflow-wrap: anywhere;
+    line-height: 1.2;
+  }
+
   &:hover {
     background: var(--vtl-background);
     border-color: var(--vtl-background);

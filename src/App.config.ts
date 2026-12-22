@@ -17,53 +17,57 @@ export const configApp = {
     },
     {
       name: 'Usage',
-      language: 'tsx',
-      content: `import VueTechsLogos from 'vue-techs-logos'
+      language: 'html',
+      content: `<script setup>
+import VueTechsLogos from 'vue-techs-logos'
+</script>
 
-<!-- all logos -->
-<VueTechsLogos />`,
+<template>
+  <!-- all logos -->
+  <VueTechsLogos />
+</template>`,
     },
     {
       name: 'Single logo',
-      language: 'tsx',
+      language: 'html',
       content: `<VueTechsLogos name="vue" />
 <VueTechsLogos name="vue" label="Vue 3" />`,
     },
     {
       name: 'list',
-      language: 'tsx',
+      language: 'html',
       content: `<VueTechsLogos :list="['vue', 'react', 'angular', 'svelte']" />`,
     },
     {
       name: 'hiddenLogos',
-      language: 'tsx',
+      language: 'html',
       content: `<VueTechsLogos :hiddenLogos="['android', 'apple', 'windows']" />`,
     },
     {
       name: 'category and search',
-      language: 'tsx',
+      language: 'html',
       content: `<VueTechsLogos category="ai" />
 <VueTechsLogos :category="['frontend', 'backend']" search="js" />`,
     },
     {
       name: 'link, mono and size',
-      language: 'tsx',
+      language: 'html',
       content: `<VueTechsLogos :list="['vue', 'vite', 'vitest']" link mono size="80px" />`,
     },
     {
       name: 'hiddenLabel',
-      language: 'tsx',
+      language: 'html',
       content: `<VueTechsLogos name="vue" hiddenLabel />`,
     },
     {
       name: 'raw',
-      language: 'tsx',
+      language: 'html',
       content: `<VueTechsLogos name="vue" raw />
 <VueTechsLogos category="brazil" raw />`,
     },
     {
       name: 'Helpers',
-      language: 'tsx',
+      language: 'typescript',
       content: `import { filterTechs, getTech, techCategories } from 'vue-techs-logos'
 
 filterTechs({ category: 'brazil', search: 'pay' }) // PicPay
