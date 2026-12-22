@@ -2,7 +2,7 @@ import { afterEach, describe, it, expect, vi } from 'vitest'
 
 import { enableAutoUnmount, mount, type VueWrapper } from '@vue/test-utils'
 import allTechs from '@/techs'
-import { filterTechs } from '@/filter'
+import { filterTechs, getTech } from '@/filter'
 import { techCategories } from '@/meta'
 import VueTechsLogos from '../VueTechsLogos.vue'
 import { techs } from './mock'
@@ -41,6 +41,17 @@ describe('VueTechsLogos', () => {
     const wrapper = mount(VueTechsLogos, { props: { hiddenLogos: ['vue', 'react'] } })
     expect(wrapper.findAll('figure')).toHaveLength(all - 2)
   })
+  it('keeps the old names of merged logos working', () => {
+    expect(getTech('HTML5')?.name).toBe('HTML')
+    expect(getTech('turbo')?.name).toBe('Turborepo')
+    expect(filterTechs({ list: ['Linux Tux'] }).map((t) => t.name)).toEqual(['Linux'])
+  })
+
+  it('has no repeated logos', () => {
+    const names = allTechs.map((t) => t.name.toLowerCase())
+    expect(new Set(names).size).toBe(names.length)
+  })
+
   it('matches hiddenLogos case insensitively', () => {
     const all = mount(VueTechsLogos).findAll('figure').length
     const wrapper = mount(VueTechsLogos, { props: { hiddenLogos: ['Vue', 'REACT'] } })
