@@ -4,6 +4,7 @@ const appVersion = pkg.version;
 
 export const configApp = {
   name: 'vue-techs-logos',
+  packageManagers: ['pnpm', 'yarn', 'bun'] as const,
   npm: 'https://www.npmjs.com/package/vue-techs-logos',
   github: 'https://github.com/criar-art/vue-techs-logos',
   linkedin: 'https://www.linkedin.com/in/lucasferreiralimax',
