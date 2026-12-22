@@ -13,7 +13,7 @@ describe('App', () => {
   it('renders components with loop and check name', () => {
     const wrapper = mount(App)
 
-    for(let item of techs) {
+    for (const item of techs) {
       expect(wrapper.text()).toContain(item.name)
     }
   })
