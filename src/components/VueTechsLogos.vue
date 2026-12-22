@@ -1,18 +1,30 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue';
 import techs from '@/techs'
 
-const props = defineProps(['list', 'name', 'size', 'label', 'hiddenLabel', 'class', 'hiddenLogos', 'raw'])
+const props = defineProps<{
+  list?: string[],
+  name?: string,
+  size?: string,
+  label?: string,
+  hiddenLabel?: boolean,
+  class?: string,
+  hiddenLogos?: string[],
+  raw?: boolean,
+}>()
 
-const getTech = (name) => {
+const getTech = (name: string) => {
   return techs.find(item => item.name.toLowerCase() == name.toLowerCase())
 }
 
-const getTechs = (items) => techs.filter((tech => items.find(item => {
+const getTechs = (items: string[]) => techs.filter((tech => items.find(item => {
   return tech.name.toLowerCase() == item.toLowerCase()
 })))
 
-const hiddenTechs = (items) => techs.filter(item => !items.includes(item.name.toLocaleLowerCase()))
+const hiddenTechs = (items: string[]) => techs.filter(item => !items.includes(item.name.toLocaleLowerCase()))
+
+// Single logo mode: `name` matches a tech and no `list` was given
+const tech = computed(() => (props.name && !props.list ? getTech(props.name) : undefined));
 
 const listTechs = computed(() => {
   return props.list ? getTechs(props.list) : props.hiddenLogos ? hiddenTechs(props.hiddenLogos) : techs;
@@ -21,20 +33,20 @@ const listTechs = computed(() => {
 
 <template>
   <template v-if="raw">
-    <template v-if="name && getTech(name) && !list">
-      <component :is="getTech(name).icon" />
+    <template v-if="tech">
+      <component :is="tech.icon" />
     </template>
     <template v-else>
       <component v-for="tech of listTechs" :key="tech.name" :is="tech.icon" />
     </template>
   </template>
   <template v-else>
-    <template v-if="name && getTech(name) && !list">
-      <figure class="tech-container" :class="[props.class, getTech(name).name]"
+    <template v-if="tech">
+      <figure class="tech-container" :class="[props.class, tech.name]"
         :style="{ width: props.size ? props.size : '100px' }">
-        <component :is="getTech(name).icon" />
+        <component :is="tech.icon" />
         <figcaption :class="{ tooltip: hiddenLabel }">
-          {{ props.label ? props.label : getTech(name).name }}
+          {{ props.label ? props.label : tech.name }}
         </figcaption>
       </figure>
     </template>

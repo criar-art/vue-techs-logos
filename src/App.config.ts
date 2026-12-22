@@ -1,6 +1,6 @@
+import { version as vueVersion } from 'vue';
 import pkg from '../package.json';
 const appVersion = pkg.version;
-const vueVersion = pkg.dependencies.vue.replace('^', '');
 
 export const configApp = {
   name: 'vue-techs-logos',

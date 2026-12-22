@@ -12,6 +12,31 @@ const outputDir = path.resolve(__dirname, '../dist');
 
 // Read the current package.json
 const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../package.json'), 'utf-8'));
+const BUNDLE_NAME = 'vue-techs-logos';
+
+// Vue versions supported by the published bundle (vue is external)
+const VUE_PEER_RANGE = '^3.4.0';
+const PEERS = ['vue'];
+
+// Read the bare imports of the built ESM bundle and declare them as dependencies,
+// using the version ranges from the root package.json.
+function runtimeDependencies() {
+  const bundle = fs.readFileSync(path.join(outputDir, `${BUNDLE_NAME}.js`), 'utf-8');
+  const specifiers = [...bundle.matchAll(/(?<![@\w$.])(?:from|import)\s*["']([^"'./:][^"':]*)["']/g)].map((m) => m[1]);
+  const names = new Set(
+    specifiers.map((s) => (s.startsWith('@') ? s.split('/').slice(0, 2).join('/') : s.split('/')[0]))
+  );
+  const deps = {};
+  for (const name of [...names].sort()) {
+    if (PEERS.includes(name)) continue;
+    const range = pkg.dependencies?.[name];
+    if (!range) throw new Error(`Bundle imports "${name}" but it is not in package.json dependencies`);
+    deps[name] = range;
+  }
+  return deps;
+}
+
+const runtimeDeps = runtimeDependencies();
 
 // Modify the package.json for the dist folder
 const distPackageJson = {
@@ -26,8 +51,10 @@ const distPackageJson = {
   keywords: pkg.keywords,
   homepage: pkg.homepage,
   peerDependencies: {
-    vue: '^3.4.38',
+    vue: VUE_PEER_RANGE,
   },
+  // Packages the bundle imports at runtime (externalized in vite-module.config.ts)
+  ...(Object.keys(runtimeDeps).length ? { dependencies: runtimeDeps } : {}),
   files: [
     'vue-techs-logos.umd.cjs',
     'vue-techs-logos.js',
@@ -38,9 +65,11 @@ const distPackageJson = {
   types: './vue-techs-logos.d.ts',
   exports: {
     ".": {
+      "types": "./vue-techs-logos.d.ts",
       "import": "./vue-techs-logos.js",
-      "require": "./vue-techs-logos.umd.js"
-    }
+      "require": "./vue-techs-logos.umd.cjs"
+    },
+    "./package.json": "./package.json"
   }
 };
 
