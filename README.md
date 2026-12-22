@@ -92,32 +92,21 @@ Every logo has one category. Use `category` with one id or a list of ids:
 | `company` | Companies | 48 |
 | `brazil` | Brazil | 11 |
 
-## Individual logos
+## Bundle size
 
-Each logo is also exported on its own, so your bundle only includes the logos you import (usually 1–5 kB each, instead of the whole set):
-
-**Which one to use?** Both show the same logo, but they serve different cases:
-
-| | `<VueTechsLogos name="claude" />` | `<ClaudeLogo />` |
-| --- | --- | --- |
-| What goes into your bundle | the whole set (~1 MB) | only the logos you import |
-| Circle, label, `link`, `mono`, `size` | yes | no, just the SVG (size it with `style` / `class`) |
-| Name chosen at runtime (`:name="tech"`) | yes | no |
-
-Use the component for lists, galleries and dynamic names; use individual logos when you only need a few fixed icons.
+Only the logos you show are downloaded. Each logo is a separate file (usually 1–5 kB), fetched the first time it appears and reused after that:
 
 ```vue
-<script setup>
-import { ClaudeLogo, VueLogo } from 'vue-techs-logos/icons';
-</script>
+<!-- downloads only the Claude logo -->
+<VueTechsLogos name="claude" />
 
-<template>
-  <ClaudeLogo />
-  <VueLogo style="font-size: 48px" aria-label="Vue" />
-</template>
+<!-- downloads only the 11 Brazilian logos -->
+<VueTechsLogos category="brazil" />
 ```
 
-Standalone logos are `1em` tall (set `font-size`, or `width`/`height`) and, when the theme variables below are not set, their monochrome parts follow the text color (`currentColor`). The name is the tech name in PascalCase plus `Logo`: `ClaudeLogo`, `NextJsLogo`, `CSharpLogo`, `CPlusPlusLogo`.
+Your main bundle gets only the component and the list of names, URLs and categories, never the SVGs. While a logo downloads, an empty box of the same size keeps the layout from moving.
+
+Server rendering (Nuxt, `renderToString`) waits for the logos, so the server HTML already contains the SVGs.
 
 ## Helpers and types
 

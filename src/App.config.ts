@@ -62,21 +62,15 @@ export const configApp = {
 <VueTechsLogos category="brazil" raw />`,
     },
     {
-      name: 'Individual logos',
-      language: 'tsx',
-      content: `// Only the imported logos end up in your bundle
-import { ClaudeLogo, VueLogo } from 'vue-techs-logos/icons'
-
-<ClaudeLogo />
-<VueLogo style="font-size: 48px" />`,
-    },
-    {
       name: 'Helpers',
       language: 'tsx',
       content: `import { filterTechs, getTech, techCategories } from 'vue-techs-logos'
 
 filterTechs({ category: 'brazil', search: 'pay' }) // PicPay
-getTech('claude')?.url // https://claude.ai`,
+getTech('claude')?.url // https://claude.ai
+
+// Each logo is a separate file, downloaded only when shown:
+// <VueTechsLogos name="claude" /> loads just the Claude logo`,
     },
   ],
 }

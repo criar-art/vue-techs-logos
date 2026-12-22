@@ -9,7 +9,8 @@ export type TechNameInput = TechName | (string & {});
 
 export interface Tech {
   name: TechName;
-  icon: Component;
+  /** Downloads the logo (each logo is a separate file, fetched only when shown) */
+  load: () => Promise<{ default: Component }>;
   url: string;
   category: TechCategory;
 }

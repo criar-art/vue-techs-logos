@@ -34,13 +34,17 @@ export default defineConfig({
     },
     rollupOptions: {
       external: isExternal,
-      output: {
-        // Provide global variables to use in the UMD build
-        // for externalized deps
-        globals: {
-          vue: 'Vue'
+      // ES and CommonJS builds; every logo becomes its own file in logos/,
+      // downloaded only when that logo is rendered.
+      output: (['es', 'cjs'] as const).map((format) => {
+        const ext = format === 'es' ? 'js' : 'cjs'
+        return {
+          format,
+          exports: 'named' as const,
+          entryFileNames: `vue-techs-logos.${ext}`,
+          chunkFileNames: (chunk: { name: string }) => `logos/${chunk.name.replace(/\.svg$/, '')}.${ext}`,
         }
-      }
+      }),
     }
   },
   resolve: {

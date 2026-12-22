@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, h, type FunctionalComponent } from 'vue'
 import { filterTechs, getTech } from '@/filter'
+import { logo } from '@/logo'
 // Names are plain strings here; the published typings (vue-techs-logos.d.ts) suggest the known names.
 import type { Tech, TechCategory } from '@/types'
 
@@ -57,19 +58,19 @@ const sizeStyle = computed(() => (props.size ? { '--vtl-size': props.size } : un
 <template>
   <template v-if="raw">
     <MaybeLink v-for="item of items" :key="item.name" :href="link ? item.url : undefined">
-      <component :is="item.icon" role="img" :aria-label="`${item.name} logo`" :class="{ mono }" />
+      <component :is="logo(item)" role="img" :aria-label="`${item.name} logo`" :class="{ mono }" />
     </MaybeLink>
   </template>
   <MaybeLink v-else-if="tech" :href="link ? tech.url : undefined">
     <figure class="tech-container" :class="[tech.name.toLowerCase(), props.class, { mono }]" :style="sizeStyle">
-      <component :is="tech.icon" role="img" :aria-label="`${tech.name} logo`" />
+      <component :is="logo(tech)" role="img" :aria-label="`${tech.name} logo`" />
       <figcaption :class="{ tooltip: hiddenLabel }">{{ label || tech.name }}</figcaption>
     </figure>
   </MaybeLink>
   <section v-else class="techs" :class="props.class">
     <MaybeLink v-for="item of items" :key="item.name" :href="link ? item.url : undefined">
       <figure class="tech-container" :class="[item.name.toLowerCase(), { mono }]" :style="sizeStyle">
-        <component :is="item.icon" role="img" :aria-label="`${item.name} logo`" />
+        <component :is="logo(item)" role="img" :aria-label="`${item.name} logo`" />
         <figcaption :class="{ tooltip: hiddenLabel }">{{ item.name }}</figcaption>
       </figure>
     </MaybeLink>
@@ -112,6 +113,18 @@ figure.tech-container {
     height: calc(var(--vtl-size, 120px) * .42);
     margin-bottom: .2rem;
   }
+  .tech-icon-placeholder {
+    display: block;
+    width: calc(var(--vtl-size, 120px) * .42);
+    height: calc(var(--vtl-size, 120px) * .42);
+    margin-bottom: .2rem;
+  }
+}
+
+.tech-icon-placeholder {
+  display: inline-block;
+  width: 50px;
+  height: 50px;
 }
 
 a.tech-link {
