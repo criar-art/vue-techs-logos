@@ -1,17 +1,16 @@
-import { describe, it, expect, vi } from 'vitest'
+import { afterEach, describe, it, expect, vi } from 'vitest'
 
-import { flushPromises, mount } from '@vue/test-utils'
+import { enableAutoUnmount, mount, type VueWrapper } from '@vue/test-utils'
 import allTechs from '@/techs'
 import { filterTechs } from '@/filter'
 import { techCategories } from '@/meta'
 import VueTechsLogos from '../VueTechsLogos.vue'
 import { techs } from './mock'
 
-// Logos are downloaded on demand: wait for the dynamic imports to finish
-const loaded = async () => {
-  await vi.dynamicImportSettled()
-  await flushPromises()
-}
+enableAutoUnmount(afterEach)
+
+const loaded = (wrapper: VueWrapper, count = 1) =>
+  vi.waitFor(() => expect(wrapper.findAll('svg')).toHaveLength(count), { timeout: 10000 })
 
 describe('VueTechsLogos', () => {
   it('renders properly', () => {
@@ -28,7 +27,7 @@ describe('VueTechsLogos', () => {
   })
   it('renders only the svg when raw', async () => {
     const wrapper = mount(VueTechsLogos, { props: { name: 'vue', raw: true } })
-    await loaded()
+    await loaded(wrapper)
     expect(wrapper.find('svg').exists()).toBeTruthy()
     expect(wrapper.find('figure').exists()).toBeFalsy()
   })
@@ -78,8 +77,8 @@ describe('VueTechsLogos', () => {
     expect(a.find('figure').exists()).toBe(true)
   })
   it('links raw icons too', async () => {
-    const wrapper = mount(VueTechsLogos, { props: { list: ['vue', 'react'], raw: true, link: true } })
-    await loaded()
+    const wrapper = mount(VueTechsLogos, { props: { list: ['vue', 'react'], raw: true, link: true, lazy: false } })
+    await loaded(wrapper, 2)
     expect(wrapper.findAll('a > svg')).toHaveLength(2)
   })
   it('reserves the space, then shows the downloaded logo', async () => {
@@ -87,20 +86,20 @@ describe('VueTechsLogos', () => {
     const { default: Fresh } = await import('../VueTechsLogos.vue')
     const wrapper = mount(Fresh, { props: { name: 'ollama' } })
     expect(wrapper.find('.tech-icon-placeholder').exists()).toBe(true)
-    await loaded()
+    await loaded(wrapper)
     expect(wrapper.find('.tech-icon-placeholder').exists()).toBe(false)
     expect(wrapper.find('svg').attributes('aria-label')).toBe('Ollama logo')
   })
   it('adds an accessible name to every logo', async () => {
-    const wrapper = mount(VueTechsLogos, { props: { list: ['claude', 'vue'] } })
-    await loaded()
+    const wrapper = mount(VueTechsLogos, { props: { list: ['claude', 'vue'], lazy: false } })
+    await loaded(wrapper, 2)
     const labels = wrapper.findAll('svg').map((el) => [el.attributes('role'), el.attributes('aria-label')])
     expect(labels).toEqual([['img', 'Vue logo'], ['img', 'Claude logo']])
   })
   it('applies mono to figures and raw icons', async () => {
     expect(mount(VueTechsLogos, { props: { list: ['vue'], mono: true } }).find('figure').classes()).toContain('mono')
     const wrapper = mount(VueTechsLogos, { props: { name: 'vue', raw: true, mono: true } })
-    await loaded()
+    await loaded(wrapper)
     const raw = wrapper.find('svg')
     expect(raw.classes()).toEqual(expect.arrayContaining(['tech-icon', 'mono']))
   })
