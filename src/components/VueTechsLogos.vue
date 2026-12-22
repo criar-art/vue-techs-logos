@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, h, type FunctionalComponent } from 'vue'
 import { filterTechs, getTech } from '@/filter'
-import { logo } from '@/logo'
+import TechLogo from './TechLogo.vue'
 // Names are plain strings here; the published typings (vue-techs-logos.d.ts) suggest the known names.
 import type { Tech, TechCategory } from '@/types'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   /** Render a single logo by tech name */
   name?: string
   /** Show only these techs */
@@ -22,6 +22,8 @@ const props = defineProps<{
   label?: string
   /** Hide the caption (shown as tooltip) */
   hiddenLabel?: boolean
+  /** Defer logos in collections until they approach the viewport. */
+  lazy?: boolean
   /** Link each logo to the tech's website (opens in a new tab) */
   link?: boolean
   /** Show the logos in grayscale, in color on hover */
@@ -29,7 +31,7 @@ const props = defineProps<{
   class?: string
   /** Render only the SVG icon(s), without wrapper/caption */
   raw?: boolean
-}>()
+}>(), { lazy: true })
 
 // Single logo mode: `name` matches a tech and no `list` was given
 const tech = computed((): Tech | undefined => {
@@ -46,9 +48,9 @@ const listTechs = computed(() =>
 )
 
 // Wraps its content in a link to the tech's website when `href` is given
-const MaybeLink: FunctionalComponent<{ href?: string }> = (linkProps, { slots }) =>
+const MaybeLink: FunctionalComponent<{ href?: string; label?: string }> = (linkProps, { slots }) =>
   linkProps.href
-    ? h('a', { class: 'tech-link', href: linkProps.href, target: '_blank', rel: 'noopener noreferrer' }, slots.default?.())
+    ? h('a', { class: 'tech-link', href: linkProps.href, 'aria-label': linkProps.label, target: '_blank', rel: 'noopener noreferrer' }, slots.default?.())
     : slots.default?.()
 
 const items = computed(() => (tech.value ? [tech.value] : listTechs.value))
@@ -58,19 +60,19 @@ const sizeStyle = computed(() => (props.size ? { '--vtl-size': props.size } : un
 <template>
   <template v-if="raw">
     <MaybeLink v-for="item of items" :key="item.name" :href="link ? item.url : undefined">
-      <component :is="logo(item)" role="img" :aria-label="`${item.name} logo`" :class="{ mono }" />
+      <TechLogo :tech="item" :eager="!!tech || !lazy" :mono="mono" />
     </MaybeLink>
   </template>
   <MaybeLink v-else-if="tech" :href="link ? tech.url : undefined">
     <figure class="tech-container" :class="[tech.name.toLowerCase(), props.class, { mono }]" :style="sizeStyle">
-      <component :is="logo(tech)" role="img" :aria-label="`${tech.name} logo`" />
+      <TechLogo :tech="tech" eager />
       <figcaption :class="{ tooltip: hiddenLabel }">{{ label || tech.name }}</figcaption>
     </figure>
   </MaybeLink>
   <section v-else class="techs" :class="props.class">
     <MaybeLink v-for="item of items" :key="item.name" :href="link ? item.url : undefined">
       <figure class="tech-container" :class="[item.name.toLowerCase(), { mono }]" :style="sizeStyle">
-        <component :is="logo(item)" role="img" :aria-label="`${item.name} logo`" />
+        <TechLogo :tech="item" :eager="!lazy" />
         <figcaption :class="{ tooltip: hiddenLabel }">{{ item.name }}</figcaption>
       </figure>
     </MaybeLink>
@@ -102,6 +104,12 @@ figure.tech-container {
   justify-content: center;
   flex-direction: column;
   transition: .3s all;
+  > figcaption {
+    max-inline-size: 86%;
+    overflow-wrap: anywhere;
+    line-height: 1.2;
+  }
+
   &:hover {
     background: var(--vtl-background);
     border-color: var(--vtl-background);
@@ -125,6 +133,49 @@ figure.tech-container {
   display: inline-block;
   width: 50px;
   height: 50px;
+}
+
+
+.tech-icon-placeholder {
+  position: relative;
+  flex: none;
+  vertical-align: middle;
+}
+
+.tech-icon-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  inline-size: .6rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--vtl-background-svg, currentColor) 12%, transparent);
+  translate: -50% -50%;
+}
+
+.tech-icon-loading::before {
+  inline-size: 1.05rem;
+  box-sizing: border-box;
+  border: 2px solid color-mix(in srgb, var(--vtl-background-svg, currentColor) 18%, transparent);
+  border-block-start-color: var(--nucleus-accent, var(--vtl-background-svg, currentColor));
+  background: transparent;
+}
+
+.tech-icon-unavailable::before {
+  content: '–';
+  inline-size: auto;
+  background: transparent;
+  color: var(--vtl-background-svg, currentColor);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tech-icon-loading::before {
+    animation: tech-logo-spin .75s linear infinite;
+  }
+}
+
+@keyframes tech-logo-spin {
+  to { rotate: 1turn; }
 }
 
 a.tech-link {
