@@ -2,15 +2,15 @@
   viewBox="9.78 11.28 109.5 112.49">
   <defs>
     <linearGradient id="b-elementary">
-      <stop offset="0" stop-color="#3d3d3d" />
-      <stop offset=".5" stop-color="#686868" stop-opacity=".498" />
-      <stop offset="1" stop-color="#686868" stop-opacity="0" />
+      <stop offset="0" stop-color="color-mix(in oklab, #3d3d3d, var(--vtl-svg-dark, #3d3d3d) 49%)" />
+      <stop offset=".5" stop-color="color-mix(in oklab, #686868, var(--vtl-svg-dark, #686868) 32%)" stop-opacity=".498" />
+      <stop offset="1" stop-color="color-mix(in oklab, #686868, var(--vtl-svg-dark, #686868) 32%)" stop-opacity="0" />
     </linearGradient>
     <linearGradient id="c-elementary">
       <stop offset="0" stop-color="#90dbec" />
       <stop offset=".262" stop-color="#42baea" />
       <stop offset=".705" stop-color="#3689e6" />
-      <stop offset="1" stop-color="#2b63a0" />
+      <stop offset="1" stop-color="color-mix(in oklab, #2b63a0, var(--vtl-svg-dark, #2b63a0) 35%)" />
     </linearGradient>
     <linearGradient id="a-elementary">
       <stop offset="0" stop-color="#fff" />
@@ -32,7 +32,7 @@
   <path fill="url(#e-elementary)"
     d="M64.5 13.998c-28.692 0-52 23.308-52 52s23.308 52 52 52 52-23.308 52-52-23.308-52-52-52z"
     color="#000" overflow="visible" style="marker:none" />
-  <path fill="none" stroke="#00537d" stroke-linecap="round" stroke-linejoin="round"
+  <path fill="none" stroke="color-mix(in oklab, #00537d, var(--vtl-svg-dark, #00537d) 43%)" stroke-linecap="round" stroke-linejoin="round"
     d="M64.5 13.998c-28.692 0-52 23.308-52 52s23.308 52 52 52 52-23.308 52-52-23.308-52-52-52z"
     color="#000" opacity=".5" overflow="visible"
     style="marker:none;isolation:auto;mix-blend-mode:normal;solid-color:#000;solid-opacity:1;filter-blend-mode:normal;filter-gaussianBlur-deviation:0" />

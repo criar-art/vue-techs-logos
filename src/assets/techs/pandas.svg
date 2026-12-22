@@ -1,17 +1,17 @@
 <svg width="0.645em" height="1em" class="tech-icon" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg"
-  viewBox="31.55 50.99 147.93 229.24" fill="var(--vtl-svg-dark, #000)">
+  viewBox="31.55 50.99 147.93 229.24" fill="color-mix(in oklab, #000, var(--vtl-svg-dark, #000) 67%)">
   <defs>
     <style>
       @media (prefers-color-scheme: dark) {
         .cls-1{fill:#fff;}
       }
       @media (prefers-color-scheme: light) {
-        .cls-1{fill:var(--vtl-svg-dark, #130654);}
+        .cls-1{fill:color-mix(in oklab, #130654, var(--vtl-svg-dark, #130654) 58%);}
       }
-      .cls-1{fill:var(--vtl-svg-dark, #130654);}
+      .cls-1{fill:color-mix(in oklab, #130654, var(--vtl-svg-dark, #130654) 58%);}
       .darkmode .cls-1{fill:#fff;}
       .cls-2{fill:#ffca00;}
-      .cls-3{fill:#e70488;}
+      .cls-3{fill:color-mix(in oklab, #e70488, var(--vtl-svg-dark, #e70488) 23%);}
     </style>
   </defs>
   <rect class="cls-1" x="74.88" y="68.42" width="24.09" height="50.02" />

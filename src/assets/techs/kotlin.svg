@@ -3,8 +3,8 @@
     <radialGradient id="a-kotlin" cx="0" cy="0" r="1" gradientTransform="matrix(-48 0 0 -48 48 0)"
       gradientUnits="userSpaceOnUse">
       <stop stop-color="#E44857" />
-      <stop offset=".504494" stop-color="#C711E1" />
-      <stop offset="1" stop-color="#7F52FF" />
+      <stop offset=".504494" stop-color="color-mix(in oklab, #C711E1, var(--vtl-svg-dark, #C711E1) 24%)" />
+      <stop offset="1" stop-color="color-mix(in oklab, #7F52FF, var(--vtl-svg-dark, #7F52FF) 25%)" />
     </radialGradient>
   </defs>
   <path fill="url(#a-kotlin)" d="M48 48H0V0h48L23.505 23.6475 48 48Z" />

@@ -5,9 +5,9 @@
       .mongodb {fill:#fff;}
     }
     @media (prefers-color-scheme: light) {
-      .mongodb {fill:var(--vtl-svg-dark, #001E2B);}
+      .mongodb {fill:color-mix(in oklab, #001E2B, var(--vtl-svg-dark, #001E2B) 58%);}
     }
-    .mongodb {fill:var(--vtl-svg-dark, #001E2B);}
+    .mongodb {fill:color-mix(in oklab, #001E2B, var(--vtl-svg-dark, #001E2B) 58%);}
     .darkmode .mongodb {fill:#fff;}
   </style>
   <path

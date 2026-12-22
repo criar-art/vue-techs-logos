@@ -16,20 +16,20 @@
       gradientTransform="matrix(-27.40125 -33.47302 31.47539 -25.76598 95.512 51.286)"
       gradientUnits="userSpaceOnUse">
       <stop offset=".096" stop-color="#00AEFF" />
-      <stop offset=".773" stop-color="#2253CE" />
-      <stop offset="1" stop-color="#0736C4" />
+      <stop offset=".773" stop-color="color-mix(in oklab, #2253CE, var(--vtl-svg-dark, #2253CE) 36%)" />
+      <stop offset="1" stop-color="color-mix(in oklab, #0736C4, var(--vtl-svg-dark, #0736C4) 44%)" />
     </radialGradient>
     <radialGradient id="b-copilot" cx="0" cy="0" r="1"
       gradientTransform="rotate(51.84 -70.254 70.14) scale(39.9779 38.7796)"
       gradientUnits="userSpaceOnUse">
       <stop stop-color="#FFB657" />
       <stop offset=".634" stop-color="#FF5F3D" />
-      <stop offset=".923" stop-color="#C02B3C" />
+      <stop offset=".923" stop-color="color-mix(in oklab, #C02B3C, var(--vtl-svg-dark, #C02B3C) 33%)" />
     </radialGradient>
     <radialGradient id="e-copilot" cx="0" cy="0" r="1"
       gradientTransform="matrix(-31.67773 90.58917 -108.5232 -37.949 103.796 30.703)"
       gradientUnits="userSpaceOnUse">
-      <stop offset=".066" stop-color="#8C48FF" />
+      <stop offset=".066" stop-color="color-mix(in oklab, #8C48FF, var(--vtl-svg-dark, #8C48FF) 25%)" />
       <stop offset=".5" stop-color="#F2598A" />
       <stop offset=".896" stop-color="#FFB152" />
     </radialGradient>

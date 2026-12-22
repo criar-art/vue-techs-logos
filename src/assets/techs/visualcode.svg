@@ -9,16 +9,16 @@
 <stop offset="1" stop-color="#2B9FED"/>
 </linearGradient>
 <linearGradient id="paint1_linear_87_8101" x1="21.0018" y1="5.53398" x2="1.0217" y2="22.3051" gradientUnits="userSpaceOnUse">
-<stop stop-color="#0F6FB3"/>
-<stop offset="0.270551" stop-color="#1279B7"/>
-<stop offset="0.421376" stop-color="#1176B5"/>
-<stop offset="0.618197" stop-color="#0E69AC"/>
-<stop offset="0.855344" stop-color="#0F70AF"/>
-<stop offset="1" stop-color="#0F6DAD"/>
+<stop stop-color="color-mix(in oklab, #0F6FB3, var(--vtl-svg-dark, #0F6FB3) 30%)"/>
+<stop offset="0.270551" stop-color="color-mix(in oklab, #1279B7, var(--vtl-svg-dark, #1279B7) 26%)"/>
+<stop offset="0.421376" stop-color="color-mix(in oklab, #1176B5, var(--vtl-svg-dark, #1176B5) 27%)"/>
+<stop offset="0.618197" stop-color="color-mix(in oklab, #0E69AC, var(--vtl-svg-dark, #0E69AC) 33%)"/>
+<stop offset="0.855344" stop-color="color-mix(in oklab, #0F70AF, var(--vtl-svg-dark, #0F70AF) 30%)"/>
+<stop offset="1" stop-color="color-mix(in oklab, #0F6DAD, var(--vtl-svg-dark, #0F6DAD) 31%)"/>
 </linearGradient>
 <linearGradient id="paint2_linear_87_8101" x1="1.15522" y1="9.98389" x2="21.0791" y2="26.4808" gradientUnits="userSpaceOnUse">
 <stop stop-color="#1791D2"/>
-<stop offset="1" stop-color="#1173C5"/>
+<stop offset="1" stop-color="color-mix(in oklab, #1173C5, var(--vtl-svg-dark, #1173C5) 27%)"/>
 </linearGradient>
 </defs>
 </svg>
