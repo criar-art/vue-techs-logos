@@ -8,7 +8,7 @@ import pkg from './package.json' with { type: 'json' }
 
 // Everything the consumer provides (peer) or installs alongside (dependencies)
 // must stay out of the bundle, otherwise the app ends up with two copies.
-const externalPackages = ['vue', ...Object.keys(pkg.dependencies ?? {})]
+const externalPackages = ['vue', ...Object.keys((pkg as { dependencies?: Record<string, string> }).dependencies ?? {})]
 // Stylesheets are bundled and injected via JS.
 const isStyle = (id: string) => /\.(css|scss|sass)$/.test(id)
 const isExternal = (id: string) =>
@@ -34,13 +34,17 @@ export default defineConfig({
     },
     rollupOptions: {
       external: isExternal,
-      output: {
-        // Provide global variables to use in the UMD build
-        // for externalized deps
-        globals: {
-          vue: 'Vue'
+      // ES and CommonJS builds; every logo becomes its own file in logos/,
+      // downloaded only when that logo is rendered.
+      output: (['es', 'cjs'] as const).map((format) => {
+        const ext = format === 'es' ? 'js' : 'cjs'
+        return {
+          format,
+          exports: 'named' as const,
+          entryFileNames: `vue-techs-logos.${ext}`,
+          chunkFileNames: (chunk: { name: string }) => `logos/${chunk.name.replace(/\.svg$/, '')}.${ext}`,
         }
-      }
+      }),
     }
   },
   resolve: {

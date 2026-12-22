@@ -1,8 +1,17 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
+import allTechs from '@/techs'
+import { filterTechs } from '@/filter'
+import { techCategories } from '@/meta'
 import VueTechsLogos from '../VueTechsLogos.vue'
 import { techs } from './mock'
+
+// Logos are downloaded on demand: wait for the dynamic imports to finish
+const loaded = async () => {
+  await vi.dynamicImportSettled()
+  await flushPromises()
+}
 
 describe('VueTechsLogos', () => {
   it('renders properly', () => {
@@ -17,8 +26,9 @@ describe('VueTechsLogos', () => {
       expect(wrapper.text()).toContain(item.name)
     }
   })
-  it('renders only the svg when raw', () => {
+  it('renders only the svg when raw', async () => {
     const wrapper = mount(VueTechsLogos, { props: { name: 'vue', raw: true } })
+    await loaded()
     expect(wrapper.find('svg').exists()).toBeTruthy()
     expect(wrapper.find('figure').exists()).toBeFalsy()
   })
@@ -32,9 +42,66 @@ describe('VueTechsLogos', () => {
     const wrapper = mount(VueTechsLogos, { props: { hiddenLogos: ['vue', 'react'] } })
     expect(wrapper.findAll('figure')).toHaveLength(all - 2)
   })
+  it('matches hiddenLogos case insensitively', () => {
+    const all = mount(VueTechsLogos).findAll('figure').length
+    const wrapper = mount(VueTechsLogos, { props: { hiddenLogos: ['Vue', 'REACT'] } })
+    expect(wrapper.findAll('figure')).toHaveLength(all - 2)
+  })
   it('applies size and tooltip label', () => {
     const wrapper = mount(VueTechsLogos, { props: { name: 'vue', size: '50px', hiddenLabel: true } })
-    expect(wrapper.find('figure').attributes('style')).toContain('width: 50px')
+    expect(wrapper.find('figure').attributes('style')).toContain('--vtl-size: 50px')
     expect(wrapper.find('figcaption').classes()).toContain('tooltip')
+  })
+  it('filters by category and search', () => {
+    const wrapper = mount(VueTechsLogos, { props: { category: 'brazil', search: 'pay' } })
+    expect(wrapper.findAll('figcaption').map((el) => el.text())).toEqual(['PicPay'])
+  })
+  it('accepts several categories', () => {
+    const ai = filterTechs({ category: 'ai' }).length
+    const os = filterTechs({ category: 'os' }).length
+    expect(filterTechs({ category: ['ai', 'os'] })).toHaveLength(ai + os)
+  })
+  it('every tech has a category from techCategories', () => {
+    const ids = techCategories.map((c) => c.id) as string[]
+    expect(allTechs.every((t) => ids.includes(t.category))).toBe(true)
+  })
+  it('uses a custom label for a single logo', () => {
+    const wrapper = mount(VueTechsLogos, { props: { name: 'vue', label: 'Vue 3' } })
+    expect(wrapper.find('figcaption').text()).toBe('Vue 3')
+  })
+  it('links to the website', () => {
+    const wrapper = mount(VueTechsLogos, { props: { name: 'claude', link: true } })
+    const a = wrapper.find('a')
+    expect(a.attributes('href')).toBe('https://claude.ai')
+    expect(a.attributes('target')).toBe('_blank')
+    expect(a.attributes('rel')).toBe('noopener noreferrer')
+    expect(a.find('figure').exists()).toBe(true)
+  })
+  it('links raw icons too', async () => {
+    const wrapper = mount(VueTechsLogos, { props: { list: ['vue', 'react'], raw: true, link: true } })
+    await loaded()
+    expect(wrapper.findAll('a > svg')).toHaveLength(2)
+  })
+  it('reserves the space, then shows the downloaded logo', async () => {
+    vi.resetModules()
+    const { default: Fresh } = await import('../VueTechsLogos.vue')
+    const wrapper = mount(Fresh, { props: { name: 'ollama' } })
+    expect(wrapper.find('.tech-icon-placeholder').exists()).toBe(true)
+    await loaded()
+    expect(wrapper.find('.tech-icon-placeholder').exists()).toBe(false)
+    expect(wrapper.find('svg').attributes('aria-label')).toBe('Ollama logo')
+  })
+  it('adds an accessible name to every logo', async () => {
+    const wrapper = mount(VueTechsLogos, { props: { list: ['claude', 'vue'] } })
+    await loaded()
+    const labels = wrapper.findAll('svg').map((el) => [el.attributes('role'), el.attributes('aria-label')])
+    expect(labels).toEqual([['img', 'Vue logo'], ['img', 'Claude logo']])
+  })
+  it('applies mono to figures and raw icons', async () => {
+    expect(mount(VueTechsLogos, { props: { list: ['vue'], mono: true } }).find('figure').classes()).toContain('mono')
+    const wrapper = mount(VueTechsLogos, { props: { name: 'vue', raw: true, mono: true } })
+    await loaded()
+    const raw = wrapper.find('svg')
+    expect(raw.classes()).toEqual(expect.arrayContaining(['tech-icon', 'mono']))
   })
 })

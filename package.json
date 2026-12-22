@@ -1,6 +1,6 @@
 {
   "name": "vue-techs-logos",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "author": "lucasferreiralimax (https://github.com/lucasferreiralimax)",
@@ -29,7 +29,7 @@
     "build-only:module": "vite build --config vite-module.config.ts",
     "type-check": "vue-tsc --noEmit -p tsconfig.vitest.json --composite false",
     "lint": "eslint . --fix",
-    "minify": "esbuild dist/**/*.js --minify --outdir=dist --allow-overwrite ",
+    "minify": "esbuild dist/*.js dist/logos/*.js --minify --outdir=dist --outbase=dist --allow-overwrite && esbuild dist/*.cjs dist/logos/*.cjs --minify --outdir=dist --outbase=dist --allow-overwrite --out-extension:.js=.cjs",
     "publish": "cd dist && npm pub && cd ..",
     "dist:package": "node scripts/post-build.js"
   },
@@ -47,7 +47,7 @@
     "jsdom": "^31.3.0",
     "jsonminify": "^0.4.2",
     "npm-run-all2": "^9.1.0",
-    "nucleus-vue": "^0.1.0",
+    "nucleus-vue": "^2.1.0",
     "sass": "^1.109.0",
     "start-server-and-test": "^3.0.13",
     "typescript": "~6.0.3",
