@@ -1,12 +1,12 @@
-<svg width="3.759em" height="1em" class="tech-icon" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="61.67 313.85 488.65 129.99">
+<svg width="3.759em" height="1em" class="tech-icon" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="61.67 313.85 488.65 129.99" fill="var(--vtl-svg-dark, #000)">
   <style>
     @media (prefers-color-scheme: dark) {
       .eclipse {fill:#fff;}
     }
     @media (prefers-color-scheme: light) {
-      .eclipse {fill:#2C2255;}
+      .eclipse {fill:var(--vtl-svg-dark, #2C2255);}
     }
-    .eclipse {fill:#2C2255;}
+    .eclipse {fill:var(--vtl-svg-dark, #2C2255);}
     .darkmode .eclipse {fill:#fff;}
   </style>
   <path class="eclipse" d="M101.124 392.936H84.38c2.217 7.605 6.331 14.422 12.354 20.445 9.602 9.604 21.148 14.398 34.65 14.398 2.699 0 5.314-.201 7.854-.584 10.17-1.535 19.074-6.133 26.703-13.814 6.062-6.021 10.205-12.84 12.439-20.445h-77.256z"/>
