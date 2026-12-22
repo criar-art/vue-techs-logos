@@ -66,14 +66,14 @@ const sizeStyle = computed(() => (props.size ? { '--vtl-size': props.size } : un
   <MaybeLink v-else-if="tech" :href="link ? tech.url : undefined">
     <figure class="tech-container" :class="[tech.name.toLowerCase(), props.class, { mono }]" :style="sizeStyle">
       <TechLogo :tech="tech" eager />
-      <figcaption :class="{ tooltip: hiddenLabel }">{{ label || tech.name }}</figcaption>
+      <figcaption :class="{ tooltip: hiddenLabel }" :title="label || tech.name">{{ label || tech.name }}</figcaption>
     </figure>
   </MaybeLink>
   <section v-else class="techs" :class="props.class">
     <MaybeLink v-for="item of items" :key="item.name" :href="link ? item.url : undefined">
       <figure class="tech-container" :class="[item.name.toLowerCase(), { mono }]" :style="sizeStyle">
         <TechLogo :tech="item" :eager="!lazy" />
-        <figcaption :class="{ tooltip: hiddenLabel }">{{ item.name }}</figcaption>
+        <figcaption :class="{ tooltip: hiddenLabel }" :title="item.name">{{ item.name }}</figcaption>
       </figure>
     </MaybeLink>
   </section>
@@ -108,6 +108,13 @@ figure.tech-container {
     max-inline-size: 86%;
     overflow-wrap: anywhere;
     line-height: 1.2;
+    &:not(.tooltip) {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      overflow: hidden;
+    }
   }
 
   &:hover {
@@ -117,7 +124,7 @@ figure.tech-container {
   }
   svg {
     width: auto;
-    max-width: calc(var(--vtl-size, 120px) * .7);
+    max-width: calc(var(--vtl-size, 120px) * .52);
     height: calc(var(--vtl-size, 120px) * .42);
     margin-bottom: .2rem;
   }
@@ -251,6 +258,7 @@ body.darkmode {
   --vtl-text: #fff;
   --vtl-background-svg: #fff;
   --vtl-background-svg-invert: #000;
+  --vtl-svg-dark: #fff;
   --vtl-background-gradient: linear-gradient(228deg, rgb(24, 24, 24) 0%, rgb(38, 38, 38) 60%);
 }
 

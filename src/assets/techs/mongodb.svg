@@ -5,9 +5,9 @@
       .mongodb {fill:#fff;}
     }
     @media (prefers-color-scheme: light) {
-      .mongodb {fill:#001E2B;}
+      .mongodb {fill:var(--vtl-svg-dark, #001E2B);}
     }
-    .mongodb {fill:#001E2B;}
+    .mongodb {fill:var(--vtl-svg-dark, #001E2B);}
     .darkmode .mongodb {fill:#fff;}
   </style>
   <path

@@ -1,14 +1,14 @@
 <svg width="0.645em" height="1em" class="tech-icon" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg"
-  viewBox="31.55 50.99 147.93 229.24">
+  viewBox="31.55 50.99 147.93 229.24" fill="var(--vtl-svg-dark, #000)">
   <defs>
     <style>
       @media (prefers-color-scheme: dark) {
         .cls-1{fill:#fff;}
       }
       @media (prefers-color-scheme: light) {
-        .cls-1{fill:#130654;}
+        .cls-1{fill:var(--vtl-svg-dark, #130654);}
       }
-      .cls-1{fill:#130654;}
+      .cls-1{fill:var(--vtl-svg-dark, #130654);}
       .darkmode .cls-1{fill:#fff;}
       .cls-2{fill:#ffca00;}
       .cls-3{fill:#e70488;}
