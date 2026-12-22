@@ -21,7 +21,10 @@ const getTechs = (items: string[]) => techs.filter((tech => items.find(item => {
   return tech.name.toLowerCase() == item.toLowerCase()
 })))
 
-const hiddenTechs = (items: string[]) => techs.filter(item => !items.includes(item.name.toLocaleLowerCase()))
+const hiddenTechs = (items: string[]) => {
+  const hidden = items.map(item => item.toLowerCase())
+  return techs.filter(item => !hidden.includes(item.name.toLowerCase()))
+}
 
 // Single logo mode: `name` matches a tech and no `list` was given
 const tech = computed(() => (props.name && !props.list ? getTech(props.name) : undefined));
@@ -93,6 +96,8 @@ figure.tech-container {
     transform: scale(1.1);
   }
   svg {
+    width: auto;
+    max-width: 84px;
     height: 50px;
     margin-bottom: .2rem;
   }

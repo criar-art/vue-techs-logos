@@ -216,6 +216,126 @@ import IconUnreal from '@/assets/techs/unreal.svg?component'
 import IconGodot from '@/assets/techs/godot.svg?component'
 import IconBlender from '@/assets/techs/blender.svg?component'
 import IconArduino from '@/assets/techs/arduino.svg?component'
+import IconNubank from '@/assets/techs/nubank.svg?component'
+import IconPicPay from '@/assets/techs/picpay.svg?component'
+import IconPix from '@/assets/techs/pix.svg?component'
+import IconMercadoPago from '@/assets/techs/mercadopago.svg?component'
+import IconPagSeguro from '@/assets/techs/pagseguro.svg?component'
+import IconIFood from '@/assets/techs/ifood.svg?component'
+import IconTOTVS from '@/assets/techs/totvs.svg?component'
+import IconVTEX from '@/assets/techs/vtex.svg?component'
+import IconVivo from '@/assets/techs/vivo.svg?component'
+import IconEBANX from '@/assets/techs/ebanx.svg?component'
+import IconSamsung from '@/assets/techs/samsung.svg?component'
+import IconSony from '@/assets/techs/sony.svg?component'
+import IconLG from '@/assets/techs/lg.svg?component'
+import IconDell from '@/assets/techs/dell.svg?component'
+import IconLenovo from '@/assets/techs/lenovo.svg?component'
+import IconAsus from '@/assets/techs/asus.svg?component'
+import IconAcer from '@/assets/techs/acer.svg?component'
+import IconIntel from '@/assets/techs/intel.svg?component'
+import IconQualcomm from '@/assets/techs/qualcomm.svg?component'
+import IconTesla from '@/assets/techs/tesla.svg?component'
+import IconNASA from '@/assets/techs/nasa.svg?component'
+import IconUber from '@/assets/techs/uber.svg?component'
+import IconAirbnb from '@/assets/techs/airbnb.svg?component'
+import IconBooking from '@/assets/techs/booking.svg?component'
+import IconVisa from '@/assets/techs/visa.svg?component'
+import IconMastercard from '@/assets/techs/mastercard.svg?component'
+import IconPayPal from '@/assets/techs/paypal.svg?component'
+import IconAmex from '@/assets/techs/amex.svg?component'
+import IconWise from '@/assets/techs/wise.svg?component'
+import IconRevolut from '@/assets/techs/revolut.svg?component'
+import IconKlarna from '@/assets/techs/klarna.svg?component'
+import IconAdyen from '@/assets/techs/adyen.svg?component'
+import IconCoinbase from '@/assets/techs/coinbase.svg?component'
+import IconBinance from '@/assets/techs/binance.svg?component'
+import IconBitcoin from '@/assets/techs/bitcoin.svg?component'
+import IconEthereum from '@/assets/techs/ethereum.svg?component'
+import IconSalesforce from '@/assets/techs/salesforce.svg?component'
+import IconSAP from '@/assets/techs/sap.svg?component'
+import IconAdobe from '@/assets/techs/adobe.svg?component'
+import IconZoom from '@/assets/techs/zoom.svg?component'
+import IconWix from '@/assets/techs/wix.svg?component'
+import IconHubSpot from '@/assets/techs/hubspot.svg?component'
+import IconMailchimp from '@/assets/techs/mailchimp.svg?component'
+import IconTwilio from '@/assets/techs/twilio.svg?component'
+import IconSnapchat from '@/assets/techs/snapchat.svg?component'
+import IconShopee from '@/assets/techs/shopee.svg?component'
+import IconAliExpress from '@/assets/techs/aliexpress.svg?component'
+import IconNike from '@/assets/techs/nike.svg?component'
+import IconAdidas from '@/assets/techs/adidas.svg?component'
+import IconPuma from '@/assets/techs/puma.svg?component'
+import IconZara from '@/assets/techs/zara.svg?component'
+import IconCocaCola from '@/assets/techs/cocacola.svg?component'
+import IconMcDonalds from '@/assets/techs/mcdonalds.svg?component'
+import IconBurgerKing from '@/assets/techs/burgerking.svg?component'
+import IconStarbucks from '@/assets/techs/starbucks.svg?component'
+import IconLangChain from '@/assets/techs/langchain.svg?component'
+import IconGrok from '@/assets/techs/grok.svg?component'
+import IconQwen from '@/assets/techs/qwen.svg?component'
+import IconV0 from '@/assets/techs/v0.svg?component'
+import IconLovable from '@/assets/techs/lovable.svg?component'
+import IconBolt from '@/assets/techs/bolt.svg?component'
+import IconReplit from '@/assets/techs/replit.svg?component'
+import IconWindsurf from '@/assets/techs/windsurf.svg?component'
+import IconZed from '@/assets/techs/zed.svg?component'
+import IconWebStorm from '@/assets/techs/webstorm.svg?component'
+import IconVim from '@/assets/techs/vim.svg?component'
+import IconObsidian from '@/assets/techs/obsidian.svg?component'
+import IconJupyter from '@/assets/techs/jupyter.svg?component'
+import IconNumPy from '@/assets/techs/numpy.svg?component'
+import IconPyTorch from '@/assets/techs/pytorch.svg?component'
+import IconKafka from '@/assets/techs/kafka.svg?component'
+import IconRabbitMQ from '@/assets/techs/rabbitmq.svg?component'
+import IconElasticsearch from '@/assets/techs/elasticsearch.svg?component'
+import IconPrometheus from '@/assets/techs/prometheus.svg?component'
+import IconDatadog from '@/assets/techs/datadog.svg?component'
+import IconHelm from '@/assets/techs/helm.svg?component'
+import IconArgo from '@/assets/techs/argo.svg?component'
+import IconHeroku from '@/assets/techs/heroku.svg?component'
+import IconRailway from '@/assets/techs/railway.svg?component'
+import IconHomebrew from '@/assets/techs/homebrew.svg?component'
+import IconNixOS from '@/assets/techs/nixos.svg?component'
+import IconFreeBSD from '@/assets/techs/freebsd.svg?component'
+import IconC from '@/assets/techs/c.svg?component'
+import IconScala from '@/assets/techs/scala.svg?component'
+import IconHaskell from '@/assets/techs/haskell.svg?component'
+import IconClojure from '@/assets/techs/clojure.svg?component'
+import IconJulia from '@/assets/techs/julia.svg?component'
+import IconR from '@/assets/techs/r.svg?component'
+import IconPerl from '@/assets/techs/perl.svg?component'
+import IconRails from '@/assets/techs/rails.svg?component'
+import IconDotNet from '@/assets/techs/dotnet.svg?component'
+import IconWebAssembly from '@/assets/techs/webassembly.svg?component'
+import IconVulkan from '@/assets/techs/vulkan.svg?component'
+import IconRemix from '@/assets/techs/remix.svg?component'
+import IconGatsby from '@/assets/techs/gatsby.svg?component'
+import IconPreact from '@/assets/techs/preact.svg?component'
+import IconJQuery from '@/assets/techs/jquery.svg?component'
+import IconLit from '@/assets/techs/lit.svg?component'
+import IconAlpineJS from '@/assets/techs/alpinejs.svg?component'
+import IconTanStack from '@/assets/techs/tanstack.svg?component'
+import IconShadcn from '@/assets/techs/shadcnui.svg?component'
+import IconMUI from '@/assets/techs/mui.svg?component'
+import IconEsbuild from '@/assets/techs/esbuild.svg?component'
+import IconBabel from '@/assets/techs/babel.svg?component'
+import IconHono from '@/assets/techs/hono.svg?component'
+import IconFastify from '@/assets/techs/fastify.svg?component'
+import IconTRPC from '@/assets/techs/trpc.svg?component'
+import IconDrizzle from '@/assets/techs/drizzle.svg?component'
+import IconSQLite from '@/assets/techs/sqlite.svg?component'
+import IconNeo4j from '@/assets/techs/neo4j.svg?component'
+import IconCassandra from '@/assets/techs/cassandra.svg?component'
+import IconStrapi from '@/assets/techs/strapi.svg?component'
+import IconSanity from '@/assets/techs/sanity.svg?component'
+import IconAuth0 from '@/assets/techs/auth0.svg?component'
+import IconClerk from '@/assets/techs/clerk.svg?component'
+import IconN8n from '@/assets/techs/n8n.svg?component'
+import IconZapier from '@/assets/techs/zapier.svg?component'
+import IconSwagger from '@/assets/techs/swagger.svg?component'
+import IconInsomnia from '@/assets/techs/insomnia.svg?component'
+import IconMarkdown from '@/assets/techs/markdown.svg?component'
 
 const techs = [
   { name: 'Android',        icon: IconAndroid,        url: 'https://www.android.com' },
@@ -436,6 +556,126 @@ const techs = [
   { name: 'Godot',        icon: IconGodot,            url: 'https://godotengine.org' },
   { name: 'Blender',      icon: IconBlender,          url: 'https://www.blender.org' },
   { name: 'Arduino',      icon: IconArduino,          url: 'https://www.arduino.cc' },
+  { name: 'Nubank',       icon: IconNubank,           url: 'https://nubank.com.br' },
+  { name: 'PicPay',       icon: IconPicPay,           url: 'https://picpay.com' },
+  { name: 'Pix',          icon: IconPix,              url: 'https://www.bcb.gov.br/estabilidadefinanceira/pix' },
+  { name: 'MercadoPago',  icon: IconMercadoPago,      url: 'https://www.mercadopago.com.br' },
+  { name: 'PagSeguro',    icon: IconPagSeguro,        url: 'https://pagseguro.uol.com.br' },
+  { name: 'iFood',        icon: IconIFood,            url: 'https://www.ifood.com.br' },
+  { name: 'TOTVS',        icon: IconTOTVS,            url: 'https://www.totvs.com' },
+  { name: 'VTEX',         icon: IconVTEX,             url: 'https://vtex.com' },
+  { name: 'Vivo',         icon: IconVivo,             url: 'https://www.vivo.com.br' },
+  { name: 'EBANX',        icon: IconEBANX,            url: 'https://www.ebanx.com' },
+  { name: 'Samsung',      icon: IconSamsung,          url: 'https://www.samsung.com' },
+  { name: 'Sony',         icon: IconSony,             url: 'https://www.sony.com' },
+  { name: 'LG',           icon: IconLG,               url: 'https://www.lg.com' },
+  { name: 'Dell',         icon: IconDell,             url: 'https://www.dell.com' },
+  { name: 'Lenovo',       icon: IconLenovo,           url: 'https://www.lenovo.com' },
+  { name: 'Asus',         icon: IconAsus,             url: 'https://www.asus.com' },
+  { name: 'Acer',         icon: IconAcer,             url: 'https://www.acer.com' },
+  { name: 'Intel',        icon: IconIntel,            url: 'https://www.intel.com' },
+  { name: 'Qualcomm',     icon: IconQualcomm,         url: 'https://www.qualcomm.com' },
+  { name: 'Tesla',        icon: IconTesla,            url: 'https://www.tesla.com' },
+  { name: 'NASA',         icon: IconNASA,             url: 'https://www.nasa.gov' },
+  { name: 'Uber',         icon: IconUber,             url: 'https://www.uber.com' },
+  { name: 'Airbnb',       icon: IconAirbnb,           url: 'https://www.airbnb.com' },
+  { name: 'Booking',      icon: IconBooking,          url: 'https://www.booking.com' },
+  { name: 'Visa',         icon: IconVisa,             url: 'https://www.visa.com' },
+  { name: 'Mastercard',   icon: IconMastercard,       url: 'https://www.mastercard.com' },
+  { name: 'PayPal',       icon: IconPayPal,           url: 'https://www.paypal.com' },
+  { name: 'Amex',         icon: IconAmex,             url: 'https://www.americanexpress.com' },
+  { name: 'Wise',         icon: IconWise,             url: 'https://wise.com' },
+  { name: 'Revolut',      icon: IconRevolut,          url: 'https://www.revolut.com' },
+  { name: 'Klarna',       icon: IconKlarna,           url: 'https://www.klarna.com' },
+  { name: 'Adyen',        icon: IconAdyen,            url: 'https://www.adyen.com' },
+  { name: 'Coinbase',     icon: IconCoinbase,         url: 'https://www.coinbase.com' },
+  { name: 'Binance',      icon: IconBinance,          url: 'https://www.binance.com' },
+  { name: 'Bitcoin',      icon: IconBitcoin,          url: 'https://bitcoin.org' },
+  { name: 'Ethereum',     icon: IconEthereum,         url: 'https://ethereum.org' },
+  { name: 'Salesforce',   icon: IconSalesforce,       url: 'https://www.salesforce.com' },
+  { name: 'SAP',          icon: IconSAP,              url: 'https://www.sap.com' },
+  { name: 'Adobe',        icon: IconAdobe,            url: 'https://www.adobe.com' },
+  { name: 'Zoom',         icon: IconZoom,             url: 'https://zoom.us' },
+  { name: 'Wix',          icon: IconWix,              url: 'https://www.wix.com' },
+  { name: 'HubSpot',      icon: IconHubSpot,          url: 'https://www.hubspot.com' },
+  { name: 'Mailchimp',    icon: IconMailchimp,        url: 'https://mailchimp.com' },
+  { name: 'Twilio',       icon: IconTwilio,           url: 'https://www.twilio.com' },
+  { name: 'Snapchat',     icon: IconSnapchat,         url: 'https://www.snapchat.com' },
+  { name: 'Shopee',       icon: IconShopee,           url: 'https://shopee.com.br' },
+  { name: 'AliExpress',   icon: IconAliExpress,       url: 'https://www.aliexpress.com' },
+  { name: 'Nike',         icon: IconNike,             url: 'https://www.nike.com' },
+  { name: 'Adidas',       icon: IconAdidas,           url: 'https://www.adidas.com' },
+  { name: 'Puma',         icon: IconPuma,             url: 'https://www.puma.com' },
+  { name: 'Zara',         icon: IconZara,             url: 'https://www.zara.com' },
+  { name: 'CocaCola',     icon: IconCocaCola,         url: 'https://www.coca-cola.com' },
+  { name: 'McDonalds',    icon: IconMcDonalds,        url: 'https://www.mcdonalds.com' },
+  { name: 'BurgerKing',   icon: IconBurgerKing,       url: 'https://www.burgerking.com.br' },
+  { name: 'Starbucks',    icon: IconStarbucks,        url: 'https://www.starbucks.com' },
+  { name: 'LangChain',    icon: IconLangChain,        url: 'https://www.langchain.com' },
+  { name: 'Grok',         icon: IconGrok,             url: 'https://grok.com' },
+  { name: 'Qwen',         icon: IconQwen,             url: 'https://qwenlm.github.io' },
+  { name: 'V0',           icon: IconV0,               url: 'https://v0.dev' },
+  { name: 'Lovable',      icon: IconLovable,          url: 'https://lovable.dev' },
+  { name: 'Bolt',         icon: IconBolt,             url: 'https://bolt.new' },
+  { name: 'Replit',       icon: IconReplit,           url: 'https://replit.com' },
+  { name: 'Windsurf',     icon: IconWindsurf,         url: 'https://windsurf.com' },
+  { name: 'Zed',          icon: IconZed,              url: 'https://zed.dev' },
+  { name: 'WebStorm',     icon: IconWebStorm,         url: 'https://www.jetbrains.com/webstorm' },
+  { name: 'Vim',          icon: IconVim,              url: 'https://www.vim.org' },
+  { name: 'Obsidian',     icon: IconObsidian,         url: 'https://obsidian.md' },
+  { name: 'Jupyter',      icon: IconJupyter,          url: 'https://jupyter.org' },
+  { name: 'NumPy',        icon: IconNumPy,            url: 'https://numpy.org' },
+  { name: 'PyTorch',      icon: IconPyTorch,          url: 'https://pytorch.org' },
+  { name: 'Kafka',        icon: IconKafka,            url: 'https://kafka.apache.org' },
+  { name: 'RabbitMQ',     icon: IconRabbitMQ,         url: 'https://www.rabbitmq.com' },
+  { name: 'Elasticsearch', icon: IconElasticsearch,    url: 'https://www.elastic.co' },
+  { name: 'Prometheus',   icon: IconPrometheus,       url: 'https://prometheus.io' },
+  { name: 'Datadog',      icon: IconDatadog,          url: 'https://www.datadoghq.com' },
+  { name: 'Helm',         icon: IconHelm,             url: 'https://helm.sh' },
+  { name: 'Argo',         icon: IconArgo,             url: 'https://argoproj.github.io' },
+  { name: 'Heroku',       icon: IconHeroku,           url: 'https://www.heroku.com' },
+  { name: 'Railway',      icon: IconRailway,          url: 'https://railway.com' },
+  { name: 'Homebrew',     icon: IconHomebrew,         url: 'https://brew.sh' },
+  { name: 'NixOS',        icon: IconNixOS,            url: 'https://nixos.org' },
+  { name: 'FreeBSD',      icon: IconFreeBSD,          url: 'https://www.freebsd.org' },
+  { name: 'C',            icon: IconC,                url: 'https://www.iso.org/standard/74528.html' },
+  { name: 'Scala',        icon: IconScala,            url: 'https://www.scala-lang.org' },
+  { name: 'Haskell',      icon: IconHaskell,          url: 'https://www.haskell.org' },
+  { name: 'Clojure',      icon: IconClojure,          url: 'https://clojure.org' },
+  { name: 'Julia',        icon: IconJulia,            url: 'https://julialang.org' },
+  { name: 'R',            icon: IconR,                url: 'https://www.r-project.org' },
+  { name: 'Perl',         icon: IconPerl,             url: 'https://www.perl.org' },
+  { name: 'Rails',        icon: IconRails,            url: 'https://rubyonrails.org' },
+  { name: 'DotNet',       icon: IconDotNet,           url: 'https://dotnet.microsoft.com' },
+  { name: 'WebAssembly',  icon: IconWebAssembly,      url: 'https://webassembly.org' },
+  { name: 'Vulkan',       icon: IconVulkan,           url: 'https://www.vulkan.org' },
+  { name: 'Remix',        icon: IconRemix,            url: 'https://remix.run' },
+  { name: 'Gatsby',       icon: IconGatsby,           url: 'https://www.gatsbyjs.com' },
+  { name: 'Preact',       icon: IconPreact,           url: 'https://preactjs.com' },
+  { name: 'jQuery',       icon: IconJQuery,           url: 'https://jquery.com' },
+  { name: 'Lit',          icon: IconLit,              url: 'https://lit.dev' },
+  { name: 'AlpineJS',     icon: IconAlpineJS,         url: 'https://alpinejs.dev' },
+  { name: 'TanStack',     icon: IconTanStack,         url: 'https://tanstack.com' },
+  { name: 'Shadcn',       icon: IconShadcn,           url: 'https://ui.shadcn.com' },
+  { name: 'MUI',          icon: IconMUI,              url: 'https://mui.com' },
+  { name: 'Esbuild',      icon: IconEsbuild,          url: 'https://esbuild.github.io' },
+  { name: 'Babel',        icon: IconBabel,            url: 'https://babeljs.io' },
+  { name: 'Hono',         icon: IconHono,             url: 'https://hono.dev' },
+  { name: 'Fastify',      icon: IconFastify,          url: 'https://fastify.dev' },
+  { name: 'tRPC',         icon: IconTRPC,             url: 'https://trpc.io' },
+  { name: 'Drizzle',      icon: IconDrizzle,          url: 'https://orm.drizzle.team' },
+  { name: 'SQLite',       icon: IconSQLite,           url: 'https://www.sqlite.org' },
+  { name: 'Neo4j',        icon: IconNeo4j,            url: 'https://neo4j.com' },
+  { name: 'Cassandra',    icon: IconCassandra,        url: 'https://cassandra.apache.org' },
+  { name: 'Strapi',       icon: IconStrapi,           url: 'https://strapi.io' },
+  { name: 'Sanity',       icon: IconSanity,           url: 'https://www.sanity.io' },
+  { name: 'Auth0',        icon: IconAuth0,            url: 'https://auth0.com' },
+  { name: 'Clerk',        icon: IconClerk,            url: 'https://clerk.com' },
+  { name: 'N8n',          icon: IconN8n,              url: 'https://n8n.io' },
+  { name: 'Zapier',       icon: IconZapier,           url: 'https://zapier.com' },
+  { name: 'Swagger',      icon: IconSwagger,          url: 'https://swagger.io' },
+  { name: 'Insomnia',     icon: IconInsomnia,         url: 'https://insomnia.rest' },
+  { name: 'Markdown',     icon: IconMarkdown,         url: 'https://commonmark.org' },
 ];
 
 export default techs

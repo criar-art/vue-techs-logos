@@ -8,7 +8,7 @@ import pkg from './package.json' with { type: 'json' }
 
 // Everything the consumer provides (peer) or installs alongside (dependencies)
 // must stay out of the bundle, otherwise the app ends up with two copies.
-const externalPackages = ['vue', ...Object.keys(pkg.dependencies ?? {})]
+const externalPackages = ['vue', ...Object.keys((pkg as { dependencies?: Record<string, string> }).dependencies ?? {})]
 // Stylesheets are bundled and injected via JS.
 const isStyle = (id: string) => /\.(css|scss|sass)$/.test(id)
 const isExternal = (id: string) =>

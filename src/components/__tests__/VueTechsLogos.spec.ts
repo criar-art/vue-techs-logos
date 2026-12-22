@@ -32,6 +32,11 @@ describe('VueTechsLogos', () => {
     const wrapper = mount(VueTechsLogos, { props: { hiddenLogos: ['vue', 'react'] } })
     expect(wrapper.findAll('figure')).toHaveLength(all - 2)
   })
+  it('matches hiddenLogos case insensitively', () => {
+    const all = mount(VueTechsLogos).findAll('figure').length
+    const wrapper = mount(VueTechsLogos, { props: { hiddenLogos: ['Vue', 'REACT'] } })
+    expect(wrapper.findAll('figure')).toHaveLength(all - 2)
+  })
   it('applies size and tooltip label', () => {
     const wrapper = mount(VueTechsLogos, { props: { name: 'vue', size: '50px', hiddenLabel: true } })
     expect(wrapper.find('figure').attributes('style')).toContain('width: 50px')
