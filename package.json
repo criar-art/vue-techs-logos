@@ -1,10 +1,13 @@
 {
   "name": "vue-techs-logos",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "author": "lucasferreiralimax (https://github.com/lucasferreiralimax)",
-  "repository": "https://github.com/criar-art/vue-techs-logos",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/criar-art/vue-techs-logos.git"
+  },
   "bugs": {
     "url": "https://github.com/criar-art/vue-techs-logos/issues"
   },
