@@ -20,7 +20,7 @@
   "scripts": {
     "dev": "vite",
     "build": "run-p type-check build-only",
-    "build:module": "run-p type-check build-only:module && npm run minify && npm run dist:package",
+    "build:module": "run-p type-check build-only:module && vite build --config vite-icons.config.ts && npm run minify && npm run dist:package",
     "preview": "vite preview",
     "test:unit": "vitest",
     "test:e2e": "start-server-and-test preview http://localhost:4173 'cypress run --e2e'",
@@ -29,7 +29,7 @@
     "build-only:module": "vite build --config vite-module.config.ts",
     "type-check": "vue-tsc --noEmit -p tsconfig.vitest.json --composite false",
     "lint": "eslint . --fix",
-    "minify": "esbuild dist/**/*.js --minify --outdir=dist --allow-overwrite ",
+    "minify": "esbuild dist/*.js --minify --outdir=dist --allow-overwrite && esbuild dist/*.cjs --minify --outdir=dist --allow-overwrite --out-extension:.js=.cjs",
     "publish": "cd dist && npm pub && cd ..",
     "dist:package": "node scripts/post-build.js"
   },

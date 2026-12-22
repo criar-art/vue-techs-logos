@@ -27,41 +27,111 @@ import VueTechsLogos from 'vue-techs-logos';
 // list all logos
 <VueTechsLogos />
 
-// single icon
+// single icon, with a custom label
 <VueTechsLogos name="javascript" />
-
-// list limited logos
-<VueTechsLogos :list="['vue','javascript', 'react', 'angular']" />
-
-// list all logos with hiddenLogos
-<VueTechsLogos :hiddenLogos="['vue','javascript', 'react', 'angular', 'android']" />
-
-// Hidden label
-<VueTechsLogos name="javascript" :hiddenLabel="true" />
-<VueTechsLogos :hiddenLabel="true" />
-
-// single change label name
 <VueTechsLogos name="javascript" label="New JavaScript" />
 
-// Modification of size component
-<VueTechsLogos name="javascript" size="220px" />
+// list limited logos
+<VueTechsLogos :list="['vue', 'javascript', 'react', 'angular']" />
 
-// Mode raw
-<VueTechsLogos name="javascript" :raw="true" />
+// list all logos with hiddenLogos
+<VueTechsLogos :hiddenLogos="['vue', 'javascript', 'react', 'angular', 'android']" />
+
+// by category, and search by name
+<VueTechsLogos category="ai" />
+<VueTechsLogos :category="['frontend', 'backend']" search="js" />
+
+// link to the official website, grayscale until hover, smaller circles
+<VueTechsLogos :list="['vue', 'vite', 'vitest']" link mono size="80px" />
+
+// Hidden label
+<VueTechsLogos name="javascript" hiddenLabel />
+
+// Mode raw (only the SVGs)
+<VueTechsLogos name="javascript" raw />
 ```
 
 ## Props
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `name` | `string` | | Single tech, e.g. `"vue"` (case insensitive) |
-| `list` | `string[]` | | Techs to show (takes precedence over `name`) |
-| `hiddenLogos` | `string[]` | | Techs to hide from the full list |
+| `name` | `TechName` | | Single tech, e.g. `"vue"` (case insensitive) |
 | `label` | `string` | tech name | Custom label for a single tech |
+| `list` | `TechName[]` | | Techs to show (takes precedence over `name`) |
+| `hiddenLogos` | `TechName[]` | | Techs to hide from the full list |
+| `category` | `TechCategory \| TechCategory[]` | | Show only these categories |
+| `search` | `string` | | Show only the techs whose name contains this text |
+| `link` | `boolean` | `false` | Link each logo to the tech's website (new tab) |
+| `mono` | `boolean` | `false` | Grayscale logos, in color on hover |
+| `size` | `string` | `"120px"` | Size of each logo circle |
 | `hiddenLabel` | `boolean` | `false` | Show the label only as a tooltip |
-| `size` | `string` | `"100px"` | Width of each logo |
 | `class` | `string` | | Extra CSS class |
 | `raw` | `boolean` | `false` | Render only the SVG, without figure and label |
+
+## Categories
+
+Every logo has one category. Use `category` with one id or a list of ids:
+
+| Category | Label | Logos |
+| --- | --- | --- |
+| `ai` | AI & Data | 25 |
+| `language` | Languages | 32 |
+| `frontend` | Frontend | 28 |
+| `backend` | Backend | 28 |
+| `database` | Databases | 11 |
+| `devops` | DevOps | 18 |
+| `cloud` | Cloud | 9 |
+| `tool` | Tools | 37 |
+| `mobile` | Mobile & Desktop | 9 |
+| `os` | Operating systems | 18 |
+| `browser` | Browsers | 8 |
+| `social` | Social & Media | 26 |
+| `productivity` | Productivity | 12 |
+| `games` | Games & 3D | 5 |
+| `finance` | Finance | 13 |
+| `company` | Companies | 48 |
+| `brazil` | Brazil | 11 |
+
+## Individual logos
+
+Each logo is also exported on its own, so your bundle only includes the logos you import (usually 1–5 kB each, instead of the whole set):
+
+```vue
+<script setup>
+import { ClaudeLogo, VueLogo } from 'vue-techs-logos/icons';
+</script>
+
+<template>
+  <ClaudeLogo />
+  <VueLogo style="font-size: 48px" aria-label="Vue" />
+</template>
+```
+
+Standalone logos are `1em` tall (set `font-size`, or `width`/`height`) and, when the theme variables below are not set, their monochrome parts follow the text color (`currentColor`). The name is the tech name in PascalCase plus `Logo`: `ClaudeLogo`, `NextJsLogo`, `CSharpLogo`, `CPlusPlusLogo`.
+
+## Helpers and types
+
+```ts
+import { techs, techCategories, filterTechs, getTech } from 'vue-techs-logos';
+import type { Tech, TechName, TechCategory } from 'vue-techs-logos';
+
+filterTechs({ category: 'brazil', search: 'pay' }); // [{ name: 'PicPay', ... }]
+getTech('claude')?.url; // 'https://claude.ai'
+techCategories; // [{ id: 'ai', label: 'AI & Data' }, ...]
+```
+
+`TechName` lists every logo name, so editors suggest them for `name`, `list` and `hiddenLogos` (any string is still accepted, case insensitive).
+
+## Theming
+
+| CSS variable | Default (light / dark) | Used for |
+| --- | --- | --- |
+| `--vtl-background-svg` | `#000` / `#fff` | Monochrome parts of the logos |
+| `--vtl-background-svg-invert` | `#fff` / `#000` | Details drawn over them |
+| `--vtl-background` | translucent | Circle border and hover |
+| `--vtl-size` | `120px` | Circle size (set by the `size` prop) |
+
+Dark mode follows `prefers-color-scheme` or a `darkmode` class on `body`.
 
 ## Available logos (338)
 

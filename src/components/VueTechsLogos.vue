@@ -1,68 +1,79 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-import techs from '@/techs'
+import { computed, h, type FunctionalComponent } from 'vue'
+import { filterTechs, getTech } from '@/filter'
+// Names are plain strings here; the published typings (vue-techs-logos.d.ts) suggest the known names.
+import type { Tech, TechCategory } from '@/types'
 
 const props = defineProps<{
-  list?: string[],
-  name?: string,
-  size?: string,
-  label?: string,
-  hiddenLabel?: boolean,
-  class?: string,
-  hiddenLogos?: string[],
-  raw?: boolean,
+  /** Render a single logo by tech name */
+  name?: string
+  /** Show only these techs */
+  list?: string[]
+  /** Show all techs except these */
+  hiddenLogos?: string[]
+  /** Show only the techs of these categories */
+  category?: TechCategory | TechCategory[]
+  /** Show only the techs whose name contains this text */
+  search?: string
+  /** Size of each logo circle, e.g. "80px" (default "120px") */
+  size?: string
+  /** Custom caption for a single logo */
+  label?: string
+  /** Hide the caption (shown as tooltip) */
+  hiddenLabel?: boolean
+  /** Link each logo to the tech's website (opens in a new tab) */
+  link?: boolean
+  /** Show the logos in grayscale, in color on hover */
+  mono?: boolean
+  class?: string
+  /** Render only the SVG icon(s), without wrapper/caption */
+  raw?: boolean
 }>()
 
-const getTech = (name: string) => {
-  return techs.find(item => item.name.toLowerCase() == name.toLowerCase())
-}
-
-const getTechs = (items: string[]) => techs.filter((tech => items.find(item => {
-  return tech.name.toLowerCase() == item.toLowerCase()
-})))
-
-const hiddenTechs = (items: string[]) => {
-  const hidden = items.map(item => item.toLowerCase())
-  return techs.filter(item => !hidden.includes(item.name.toLowerCase()))
-}
-
 // Single logo mode: `name` matches a tech and no `list` was given
-const tech = computed(() => (props.name && !props.list ? getTech(props.name) : undefined));
+const tech = computed((): Tech | undefined => {
+  return props.name && !props.list ? getTech(props.name) : undefined
+})
 
-const listTechs = computed(() => {
-  return props.list ? getTechs(props.list) : props.hiddenLogos ? hiddenTechs(props.hiddenLogos) : techs;
-});
+const listTechs = computed(() =>
+  filterTechs({
+    list: props.list,
+    hiddenLogos: props.hiddenLogos,
+    category: props.category,
+    search: props.search,
+  }),
+)
+
+// Wraps its content in a link to the tech's website when `href` is given
+const MaybeLink: FunctionalComponent<{ href?: string }> = (linkProps, { slots }) =>
+  linkProps.href
+    ? h('a', { class: 'tech-link', href: linkProps.href, target: '_blank', rel: 'noopener noreferrer' }, slots.default?.())
+    : slots.default?.()
+
+const items = computed(() => (tech.value ? [tech.value] : listTechs.value))
+const sizeStyle = computed(() => (props.size ? { '--vtl-size': props.size } : undefined))
 </script>
 
 <template>
   <template v-if="raw">
-    <template v-if="tech">
-      <component :is="tech.icon" />
-    </template>
-    <template v-else>
-      <component v-for="tech of listTechs" :key="tech.name" :is="tech.icon" />
-    </template>
+    <MaybeLink v-for="item of items" :key="item.name" :href="link ? item.url : undefined">
+      <component :is="item.icon" role="img" :aria-label="`${item.name} logo`" :class="{ mono }" />
+    </MaybeLink>
   </template>
-  <template v-else>
-    <template v-if="tech">
-      <figure class="tech-container" :class="[props.class, tech.name]"
-        :style="{ width: props.size ? props.size : '100px' }">
-        <component :is="tech.icon" />
-        <figcaption :class="{ tooltip: hiddenLabel }">
-          {{ props.label ? props.label : tech.name }}
-        </figcaption>
+  <MaybeLink v-else-if="tech" :href="link ? tech.url : undefined">
+    <figure class="tech-container" :class="[tech.name.toLowerCase(), props.class, { mono }]" :style="sizeStyle">
+      <component :is="tech.icon" role="img" :aria-label="`${tech.name} logo`" />
+      <figcaption :class="{ tooltip: hiddenLabel }">{{ label || tech.name }}</figcaption>
+    </figure>
+  </MaybeLink>
+  <section v-else class="techs" :class="props.class">
+    <MaybeLink v-for="item of items" :key="item.name" :href="link ? item.url : undefined">
+      <figure class="tech-container" :class="[item.name.toLowerCase(), { mono }]" :style="sizeStyle">
+        <component :is="item.icon" role="img" :aria-label="`${item.name} logo`" />
+        <figcaption :class="{ tooltip: hiddenLabel }">{{ item.name }}</figcaption>
       </figure>
-    </template>
-    <template v-else>
-      <section class="techs" :class="[props.class]">
-        <figure class="tech-container" :class="[tech.name.toLocaleLowerCase()]"
-          :style="{ width: props.size ? props.size : '100px' }" v-for="tech of listTechs" :key="tech.name">
-          <component :is="tech.icon" />
-          <figcaption :class="{ tooltip: hiddenLabel }">{{ tech.name }}</figcaption>
-        </figure>
-      </section>
-    </template>
-  </template>
+    </MaybeLink>
+  </section>
 </template>
 
 <style lang="scss">
@@ -81,9 +92,9 @@ const listTechs = computed(() => {
 figure.tech-container {
   background: transparent;
   border: 1px solid var(--vtl-background);
-  border-radius: 100px;
-  width: 120px !important;
-  height: 120px;
+  border-radius: 50%;
+  width: var(--vtl-size, 120px);
+  height: var(--vtl-size, 120px);
   text-align: center;
   display: flex;
   align-items: center;
@@ -97,10 +108,34 @@ figure.tech-container {
   }
   svg {
     width: auto;
-    max-width: 84px;
-    height: 50px;
+    max-width: calc(var(--vtl-size, 120px) * .7);
+    height: calc(var(--vtl-size, 120px) * .42);
     margin-bottom: .2rem;
   }
+}
+
+a.tech-link {
+  color: inherit;
+  text-decoration: none;
+  border-radius: 50%;
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+.mono svg,
+svg.mono {
+  filter: grayscale(1);
+  opacity: .7;
+  transition: .3s filter, .3s opacity;
+}
+
+.mono:hover svg,
+svg.mono:hover,
+a.tech-link:focus-visible .mono svg {
+  filter: none;
+  opacity: 1;
 }
 
 .tech-icon {
