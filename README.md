@@ -96,6 +96,16 @@ Every logo has one category. Use `category` with one id or a list of ids:
 
 Each logo is also exported on its own, so your bundle only includes the logos you import (usually 1–5 kB each, instead of the whole set):
 
+**Which one to use?** Both show the same logo, but they serve different cases:
+
+| | `<VueTechsLogos name="claude" />` | `<ClaudeLogo />` |
+| --- | --- | --- |
+| What goes into your bundle | the whole set (~1 MB) | only the logos you import |
+| Circle, label, `link`, `mono`, `size` | yes | no, just the SVG (size it with `style` / `class`) |
+| Name chosen at runtime (`:name="tech"`) | yes | no |
+
+Use the component for lists, galleries and dynamic names; use individual logos when you only need a few fixed icons.
+
 ```vue
 <script setup>
 import { ClaudeLogo, VueLogo } from 'vue-techs-logos/icons';
