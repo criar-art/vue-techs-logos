@@ -1,12 +1,12 @@
-<svg width="3.302em" height="1em" class="tech-icon" xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20.18 1040 315" fill="var(--vtl-svg-dark, #000)">
+<svg width="3.302em" height="1em" class="tech-icon" xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20.18 1040 315" fill="color-mix(in oklab, #000, var(--vtl-svg-dark, #000) 67%)">
   <style>
     @media (prefers-color-scheme: dark) {
       .max {fill:#fff;}
     }
     @media (prefers-color-scheme: light) {
-      .max {fill:#002be7;}
+      .max {fill:color-mix(in oklab, #002be7, var(--vtl-svg-dark, #002be7) 42%);}
     }
-    .max {fill:#002be7;}
+    .max {fill:color-mix(in oklab, #002be7, var(--vtl-svg-dark, #002be7) 42%);}
     .darkmode .max {fill:#fff;}
   </style>
   <path class="max"

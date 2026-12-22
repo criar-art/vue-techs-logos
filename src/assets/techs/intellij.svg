@@ -2,7 +2,7 @@
   <linearGradient id="a-intellij" x1=".79" x2="33.317" y1="40.089" y2="40.089" gradientUnits="userSpaceOnUse">
     <stop offset=".258" stop-color="#f97a12"/>
     <stop offset=".459" stop-color="#b07b58"/>
-    <stop offset=".724" stop-color="#577bae"/>
+    <stop offset=".724" stop-color="color-mix(in oklab, #577bae, var(--vtl-svg-dark, #577bae) 22%)"/>
     <stop offset=".91" stop-color="#1e7ce5"/>
     <stop offset="1" stop-color="#087cfa"/>
   </linearGradient>
@@ -11,9 +11,9 @@
     <stop offset="0" stop-color="#f97a12"/>
     <stop offset=".072" stop-color="#cb7a3e"/>
     <stop offset=".154" stop-color="#9e7b6a"/>
-    <stop offset=".242" stop-color="#757b91"/>
-    <stop offset=".334" stop-color="#537bb1"/>
-    <stop offset=".432" stop-color="#387ccc"/>
+    <stop offset=".242" stop-color="color-mix(in oklab, #757b91, var(--vtl-svg-dark, #757b91) 21%)"/>
+    <stop offset=".334" stop-color="color-mix(in oklab, #537bb1, var(--vtl-svg-dark, #537bb1) 22%)"/>
+    <stop offset=".432" stop-color="color-mix(in oklab, #387ccc, var(--vtl-svg-dark, #387ccc) 21%)"/>
     <stop offset=".538" stop-color="#237ce0"/>
     <stop offset=".655" stop-color="#147cef"/>
     <stop offset=".792" stop-color="#0b7cf7"/>
@@ -22,12 +22,12 @@
   <path fill="url(#b-intellij)" d="m70 18.7-1.3 40.5L41.8 70 25.6 59.6 49.3 35 38.9 12.3l9.3-11.2z"/>
   <linearGradient id="c-intellij" x1="63.228" x2="48.29" y1="42.915" y2="-1.719" gradientUnits="userSpaceOnUse">
     <stop offset="0" stop-color="#fe315d"/>
-    <stop offset=".078" stop-color="#cb417e"/>
-    <stop offset=".16" stop-color="#9e4e9b"/>
-    <stop offset=".247" stop-color="#755bb4"/>
-    <stop offset=".339" stop-color="#5365ca"/>
-    <stop offset=".436" stop-color="#386ddb"/>
-    <stop offset=".541" stop-color="#2374e9"/>
+    <stop offset=".078" stop-color="color-mix(in oklab, #cb417e, var(--vtl-svg-dark, #cb417e) 25%)"/>
+    <stop offset=".16" stop-color="color-mix(in oklab, #9e4e9b, var(--vtl-svg-dark, #9e4e9b) 30%)"/>
+    <stop offset=".247" stop-color="color-mix(in oklab, #755bb4, var(--vtl-svg-dark, #755bb4) 30%)"/>
+    <stop offset=".339" stop-color="color-mix(in oklab, #5365ca, var(--vtl-svg-dark, #5365ca) 29%)"/>
+    <stop offset=".436" stop-color="color-mix(in oklab, #386ddb, var(--vtl-svg-dark, #386ddb) 26%)"/>
+    <stop offset=".541" stop-color="color-mix(in oklab, #2374e9, var(--vtl-svg-dark, #2374e9) 23%)"/>
     <stop offset=".658" stop-color="#1478f3"/>
     <stop offset=".794" stop-color="#0b7bf8"/>
     <stop offset="1" stop-color="#087cfa"/>
@@ -36,11 +36,11 @@
   <linearGradient id="d-intellij" x1="10.72" x2="55.524" y1="16.473" y2="90.58" gradientUnits="userSpaceOnUse">
     <stop offset="0" stop-color="#fe315d"/>
     <stop offset=".04" stop-color="#f63462"/>
-    <stop offset=".104" stop-color="#df3a71"/>
-    <stop offset=".167" stop-color="#c24383"/>
-    <stop offset=".291" stop-color="#ad4a91"/>
-    <stop offset=".55" stop-color="#755bb4"/>
-    <stop offset=".917" stop-color="#1d76ed"/>
+    <stop offset=".104" stop-color="color-mix(in oklab, #df3a71, var(--vtl-svg-dark, #df3a71) 21%)"/>
+    <stop offset=".167" stop-color="color-mix(in oklab, #c24383, var(--vtl-svg-dark, #c24383) 26%)"/>
+    <stop offset=".291" stop-color="color-mix(in oklab, #ad4a91, var(--vtl-svg-dark, #ad4a91) 28%)"/>
+    <stop offset=".55" stop-color="color-mix(in oklab, #755bb4, var(--vtl-svg-dark, #755bb4) 30%)"/>
+    <stop offset=".917" stop-color="color-mix(in oklab, #1d76ed, var(--vtl-svg-dark, #1d76ed) 22%)"/>
     <stop offset="1" stop-color="#087cfa"/>
   </linearGradient>
   <path fill="url(#d-intellij)" d="M33.7 58.1 5.6 68.3l4.5-15.8L16 33.1 0 27.7 10.1 0l22 2.7 21.6 24.7z"/>

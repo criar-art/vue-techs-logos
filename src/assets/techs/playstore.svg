@@ -19,7 +19,7 @@
 <stop offset="1" stop-color="#FFEA00"/>
 </linearGradient>
 <linearGradient id="paint2_linear_87_8320" x1="7.36932" y1="30.1004" x2="22.595" y2="17.8937" gradientUnits="userSpaceOnUse">
-<stop stop-color="#DE2453"/>
+<stop stop-color="color-mix(in oklab, #DE2453, var(--vtl-svg-dark, #DE2453) 26%)"/>
 <stop offset="1" stop-color="#FE3944"/>
 </linearGradient>
 <linearGradient id="paint3_linear_87_8320" x1="8.10725" y1="1.90137" x2="22.5971" y2="13.7365" gradientUnits="userSpaceOnUse">

@@ -1,12 +1,12 @@
-<svg width="1em" height="1em" class="tech-icon" xmlns="http://www.w3.org/2000/svg" viewBox="-0.68 -0.68 35.36 35.36" fill="var(--vtl-svg-dark, #000)">
+<svg width="1em" height="1em" class="tech-icon" xmlns="http://www.w3.org/2000/svg" viewBox="-0.68 -0.68 35.36 35.36" fill="color-mix(in oklab, #000, var(--vtl-svg-dark, #000) 67%)">
   <style>
     @media (prefers-color-scheme: dark) {
       .macos {fill:#fff;}
     }
     @media (prefers-color-scheme: light) {
-      .macos {fill:var(--vtl-svg-dark, #1d1d1f);}
+      .macos {fill:color-mix(in oklab, #1d1d1f, var(--vtl-svg-dark, #1d1d1f) 57%);}
     }
-    .macos {fill:var(--vtl-svg-dark, #1d1d1f);}
+    .macos {fill:color-mix(in oklab, #1d1d1f, var(--vtl-svg-dark, #1d1d1f) 57%);}
     .darkmode .macos {fill:#fff;}
   </style>
   <path class="macos"

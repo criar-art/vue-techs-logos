@@ -4,9 +4,9 @@
       .aws {fill:#fff;}
     }
     @media (prefers-color-scheme: light) {
-      .aws {fill:var(--vtl-svg-dark, #252F3E);}
+      .aws {fill:color-mix(in oklab, #252F3E, var(--vtl-svg-dark, #252F3E) 53%);}
     }
-    .aws {fill:var(--vtl-svg-dark, #252F3E);}
+    .aws {fill:color-mix(in oklab, #252F3E, var(--vtl-svg-dark, #252F3E) 53%);}
     .darkmode .aws {fill:#fff;}
   </style>
   <g clip-path="url(#clip0_1062_931)">
