@@ -47,7 +47,7 @@
     "jsdom": "^31.3.0",
     "jsonminify": "^0.4.2",
     "npm-run-all2": "^9.1.0",
-    "nucleus-vue": "^0.0.14",
+    "nucleus-vue": "^0.1.0",
     "sass": "^1.109.0",
     "start-server-and-test": "^3.0.13",
     "typescript": "~6.0.3",
